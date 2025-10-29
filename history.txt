@@ -1,0 +1,63 @@
+    1  sudo fdisk -l 
+    2  sudo fdisk /dev/sdb
+    3  sudo fdisk /dev/sdc
+    4  sudo fdisk /dev/sdd
+    5  sudo fdisk -l 
+    6  sudo fdisk /dev/sdb
+    7  sudo pvcreate /dev/sdb1 /dev/sdc1 /dev/sdd1
+    8  sudo pvdisplay
+    9  sudo vgcreate nodocentral /dev/sdb1 /dev/sdc1 /dev/sdd1
+   10  sudo vgdisplay nodocentral 
+   11  sudo lvcreate -L 3G -n sitios nodocentral
+   12  sudo lvcreate -L 5G -n sitios nodocentral
+   13  sudo lvcreate -L 5G -n salvas  nodocentral
+   14  sudo lvdisplay
+   15  sudo mkfs.ext4 /dev/nodocentral/sitios
+   16  sudo mkfs.ext4 /dev/nodocentral/salvas
+   17  sudo mkdir /mnt/sitios 
+   18  sudo mkdir /mnt/salvas
+   19  sudo mount /dev/nodocentral/sitios /mnt/sitios
+   20  sudo mount /dev/nodocentral/salvas /mnt/salvas
+   21  df -h 
+   22  echo "Archivo de prubas" | sudo tee /mnt/sitios/prueba.txt
+   23  cat /mnt/sitios/prueba.txt
+   24  echo "Archivo de pruebas" > /mnt/sitios/pruebas.txt
+   25  sudo rm /mnt/sitios/prueba.txt
+   26  cat /mnt/sitios/prueba.txt
+   27  echo "Archivo de pruebas" > /mnt/sitios/prueba.txt
+   28  sudo echo "Archivo de pruebas" > /mnt/sitios/prueba.txt
+   29  sudo chmod 777 /mnt/sitios
+   30  echo "Archivo de pruebas" > /mnt/sitios/prueba.txt
+   31  ls - l /mnt/sitios
+   32  ls -l /mnt/sitios
+   33  sudo lvextend -L 4G /dev/nodocentral/sitios
+   34  df -h /mnt/sitios
+   35  sudo umont /mnt/sitios
+   36  sudo umount /mnt/sitios
+   37  sudo umount /mnt/salvas
+   38  sudo lvremove /dev/nodocentral/sitios
+   39  sudo lvremove /dev/nodocentral/salvas
+   40  sugo vgremove nodocentral
+   41  sudo vgremove nodocentral
+   42  sudo pvremove /dev/sdb1 /dev/sdc1 /dev/sdd1
+   43  sudo fdisk /dev/sdd
+   44  sudo fdsik -l 
+   45  sudo fdisk -l /dev/sdd
+   46  sudo fdisk /dev/sdd
+   47  sudo fdisk -l /dev/sdd
+   48  sudo mkdir /mnt/p1 /mnt/p2 /mnt/p3 /mnt/p4 /mnt/p5 /mnt/p6 
+   49  sudo mount /dev/sdd1 /mnt/p1
+   50  sudo mkfs.ext4 /dev/sdd1
+   51  sudo mkfs.ext4 /dev/sdd2
+   52  sudo mkfs.ext4 /dev/sdd3
+   53  sudo mkfs.ext4 /dev/sdd4
+   54  sudo mkfs.ext4 /dev/sdd5
+   55  sudo mkfs.ext4 /dev/sdd6
+   56  sudo mount /dev/sdd1 /mnt/p1
+   57  sudo mount /dev/sdd1 /mnt/p2
+   58  sudo mount /dev/sdd1 /mnt/p3
+   59  sudo mount /dev/sdd1 /mnt/p4
+   60  sudo mount /dev/sdd1 /mnt/p5
+   61  sudo mount /dev/sdd1 /mnt/p6
+   62  df -h 
+   63  history > history.txt
